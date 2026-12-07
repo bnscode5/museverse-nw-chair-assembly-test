@@ -16,11 +16,11 @@ main{max-width:1100px;margin:auto;padding:14px}
 .stage{position:relative;width:min(100%,720px);aspect-ratio:720/820;margin:auto;background:#eee7f6;overflow:hidden;border-radius:8px}
 .layer{position:absolute;object-fit:fill;user-select:none;pointer-events:none}
 #base{left:36.81%;top:75.61%;width:26.39%;height:17.32%;z-index:1}
-#back{left:47.92%;top:40.24%;width:21.53%;height:27.07%;z-index:2}
-#seat{left:34.72%;top:61.59%;width:31.25%;height:18.41%;z-index:3}
-#rearArm{left:53.47%;top:54.88%;width:14.58%;height:14.76%;z-index:4}
-#character{left:26.39%;top:20.73%;width:45.83%;height:62.93%;z-index:5}
-#frontArm{left:28.47%;top:55.49%;width:14.58%;height:14.76%;z-index:6}
+#back{left:47.92%;top:40.24%;width:21.53%;height:27.07%;z-index:6}
+#seat{left:34.72%;top:61.59%;width:31.25%;height:18.41%;z-index:7}
+#rearArm{left:53.47%;top:54.88%;width:14.58%;height:14.76%;z-index:2}
+#character{left:26.39%;top:20.73%;width:45.83%;height:62.93%;z-index:4}
+#frontArm{left:28.47%;top:55.49%;width:14.58%;height:14.76%;z-index:8}
 .debug .layer{outline:1px dashed rgba(255,0,90,.75);outline-offset:-1px}
 .controls{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
 button{border:1px solid #8061a0;background:#342344;color:white;padding:8px 10px;border-radius:9px;font-size:12px}
@@ -38,7 +38,7 @@ input[type=range]{width:100%;accent-color:#b58ad9}
 </style>
 </head>
 <body>
-<header><h1>MUSEVERSE — NW Chair Assembly Test v2</h1><div class="sub">Seat V2 + Back V2 • prototype terpisah • belum masuk Movement v2</div></header>
+<header><h1>MUSEVERSE — NW Chair Assembly Test v2</h1><div class="sub">Uji depth order NW: Base → Armrest Rear → Character → Back → Seat → Armrest Front • prototype terpisah</div></header>
 <main>
 <div class="workspace">
 <section>
@@ -77,7 +77,7 @@ el.style.left=(v.x/720*100)+'%';el.style.top=(v.y/820*100)+'%';
 el.style.width=(v.w/720*100)+'%';el.style.height=(v.h/820*100)+'%';el.style.zIndex=v.z;}
 for(const [id,d] of Object.entries(defaults)){
  const box=document.createElement('div');box.className='item';
- box.innerHTML=`<div class="item-head"><label><input type="checkbox" checked data-visible="${id}">${labels[id]}</label><span>z${d.z}</span></div>
+ box.innerHTML=`<div class="item-head"><label><input type="checkbox" checked data-visible="${id}">${labels[id]}</label><span>z${({base:1,rearArm:2,character:4,back:6,seat:7,frontArm:8}[id])}</span></div>
  <div class="sliders">
  ${[['x','X',0,720],['y','Y',0,820],['w','W',30,720],['h','H',30,820]].map(([k,n,min,max])=>`<label>${n}<input type="range" min="${min}" max="${max}" value="${d[k]}" data-id="${id}" data-key="${k}"></label>`).join('')}
  </div>`;
