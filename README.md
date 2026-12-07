@@ -10,3 +10,6 @@ Aset:
 - Character Sit NW
 
 Panel kanan memiliki kontrol X/Y/W/H per layer. Ini untuk kalibrasi visual; belum ada koordinat final.
+
+
+Versi ini khusus menguji urutan z-index NW. Tidak mengubah aset, ukuran, atau koordinat. Bandingkan dengan Assembly Test v2.
