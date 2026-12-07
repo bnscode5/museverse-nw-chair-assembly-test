@@ -1,24 +1,20 @@
-# UPDATE — MUSEVERSE NW Chair Assembly Test v1
+# UPDATE — MUSEVERSE NW Chair Assembly Test v2
 
 Tanggal: 8 Desember 2026
 
-## Tujuan
-Menguji perakitan kursi NW dari aset modular secara terpisah, sebelum integrasi ke project utama.
-
 ## Perubahan
-- Menyusun Chair Base, Chair Seat, Chair Back, Armrest Rear, Armrest Front, dan karakter duduk NW sebagai layer HTML terpisah.
-- Menyediakan kontrol tampil/sembunyi per layer.
-- Menyediakan debug bounds dan zoom untuk inspeksi visual.
-- Menggunakan WebP RGBA untuk aset runtime.
-- Menghapus matte putih yang tersambung ke tepi pada base, seat, dan back untuk uji transparansi.
+- Mengganti Chair Seat lama dengan `chair_seat_NW_v2.webp`.
+- Mengganti Chair Back lama dengan `chair_back_NW_v2.webp`.
+- Mempertahankan Chair Base, Armrest Front/Rear, dan karakter NW yang sudah ada.
+- Menambahkan kontrol X/Y/W/H untuk setiap layer.
+- Menambahkan kontrol tampil/sembunyi dan debug bounds.
 
 ## Status
-Prototype visual. Posisi awal layer telah disusun untuk uji proporsi dan depth.
-Belum terintegrasi ke Movement v2 dan belum dianggap layout kursi final.
+Prototype pengujian terpisah. Belum terintegrasi ke Movement v2 atau Boardroom utama.
+Koordinat awal masih perlu dikalibrasi melalui browser.
 
-## Hal yang harus diperiksa
-1. Apakah posisi sandaran tepat di belakang punggung.
-2. Apakah dudukan sejajar dengan pinggul.
-3. Apakah armrest rear/front tidak menembus tangan atau badan.
-4. Apakah base dan roda tepat di bawah dudukan.
-5. Apakah orientasi NW sesuai dengan karakter dan standar kamera Museverse.
+## Pemeriksaan
+- Seat harus menopang area pinggul.
+- Back harus mengikuti punggung, tidak muncul di belakang kepala.
+- Armrest harus berada di sisi tangan, tidak menutup tangan.
+- Base dan roda harus berada di bawah seat.

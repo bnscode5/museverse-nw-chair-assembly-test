@@ -1,11 +1,12 @@
-# MUSEVERSE NW Chair Assembly Test v1
+# MUSEVERSE NW Chair Assembly Test v2
 
-Buka `index.html` secara lokal atau deploy sebagai project Vercel terpisah.
+Buka `index.html` atau deploy folder ini sebagai project Vercel terpisah.
 
-## Isi
-- `index.html` — viewer perakitan modular.
-- `assets/` — enam aset WebP terpisah.
-- `preview-assembly.webp` — preview komposit awal.
-- `UPDATE.md` — catatan perubahan.
+Aset:
+- Chair Base NW
+- Chair Seat NW V2
+- Chair Back NW V2
+- Armrest Front/Rear NW
+- Character Sit NW
 
-Prototype ini tidak mengubah file utama MUSEVERSE Movement v2.
+Panel kanan memiliki kontrol X/Y/W/H per layer. Ini untuk kalibrasi visual; belum ada koordinat final.

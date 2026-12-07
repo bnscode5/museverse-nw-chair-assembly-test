@@ -3,91 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MUSEVERSE — NW Chair Assembly Test v1</title>
+<title>MUSEVERSE — NW Chair Assembly Test v2</title>
 <style>
-:root{--purple:#6d3c9c;--lav:#eadcf8;--ink:#281b36}
+:root{color-scheme:dark;--bg:#171220;--panel:#241a30;--line:#57416b;--accent:#a77ad0}
 *{box-sizing:border-box}
-body{margin:0;background:#171220;color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:16px 18px;background:#21182d;border-bottom:1px solid #49345f}
-h1{font-size:18px;margin:0 0 4px} .sub{font-size:12px;color:#cdbddd}
+body{margin:0;background:var(--bg);color:#f7efff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:16px 18px;background:#21182d;border-bottom:1px solid var(--line)}
+h1{font-size:18px;margin:0 0 5px}.sub{font-size:12px;color:#cdbddd;line-height:1.4}
 main{max-width:1100px;margin:auto;padding:14px}
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-button{border:1px solid #8061a0;background:#342344;color:white;padding:9px 12px;border-radius:10px;font-size:13px}
-button.active{background:#7950a5;border-color:#c6a5e7}
-.workspace{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px;align-items:start}
-.stage-wrap{background:#21182d;border:1px solid #59416f;border-radius:14px;padding:12px;overflow:hidden}
-.stage{position:relative;width:min(100%,760px);aspect-ratio:760/900;margin:auto;background:linear-gradient(145deg,#faf7ff,#e9e0f2);overflow:hidden;border-radius:8px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px;align-items:start}
+.stage-wrap,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stage{position:relative;width:min(100%,720px);aspect-ratio:720/820;margin:auto;background:#eee7f6;overflow:hidden;border-radius:8px}
 .layer{position:absolute;object-fit:fill;user-select:none;pointer-events:none}
-#base{left:35.53%;top:77.78%;width:30.92%;height:19.44%;z-index:1}
-#back{left:50.66%;top:37.78%;width:26.32%;height:31.67%;z-index:2}
-#seat{left:37.50%;top:61.67%;width:29.61%;height:19.44%;z-index:3}
-#rearArm{left:51.97%;top:53.89%;width:22.37%;height:21.67%;z-index:4}
-#character{left:22.37%;top:21.11%;width:55.26%;height:72.89%;z-index:5}
-#frontArm{left:22.37%;top:53.89%;width:22.37%;height:21.67%;z-index:6}
-.debug .layer{outline:1px dashed rgba(255,0,90,.7);outline-offset:-1px}
-.side{background:#21182d;border:1px solid #59416f;border-radius:14px;padding:14px}
-.side h2{font-size:14px;margin:0 0 10px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #40304e;font-size:12px}
-.row label{display:flex;gap:8px;align-items:center}
-.row input{accent-color:#a77ad0}
-.note{font-size:12px;color:#d4c5e2;line-height:1.55;margin-top:12px}
-.status{padding:9px 10px;border-radius:9px;background:#30233d;color:#dfd0ee;font-size:12px;margin-top:12px}
-@media(max-width:760px){.workspace{grid-template-columns:1fr}.side{order:2}.stage-wrap{padding:6px}}
+#base{left:36.81%;top:75.61%;width:26.39%;height:17.32%;z-index:1}
+#back{left:47.92%;top:40.24%;width:21.53%;height:27.07%;z-index:2}
+#seat{left:34.72%;top:61.59%;width:31.25%;height:18.41%;z-index:3}
+#rearArm{left:53.47%;top:54.88%;width:14.58%;height:14.76%;z-index:4}
+#character{left:26.39%;top:20.73%;width:45.83%;height:62.93%;z-index:5}
+#frontArm{left:28.47%;top:55.49%;width:14.58%;height:14.76%;z-index:6}
+.debug .layer{outline:1px dashed rgba(255,0,90,.75);outline-offset:-1px}
+.controls{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+button{border:1px solid #8061a0;background:#342344;color:white;padding:8px 10px;border-radius:9px;font-size:12px}
+button.active{background:#7950a5}
+.panel h2{font-size:14px;margin:0 0 10px}
+.item{padding:9px 0;border-bottom:1px solid #44314f}
+.item-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:6px}
+.item-head label{display:flex;gap:7px;align-items:center}
+input[type=checkbox]{accent-color:#b58ad9}
+.sliders{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.sliders label{font-size:10px;color:#cdbddd;display:block}
+input[type=range]{width:100%;accent-color:#b58ad9}
+.note{font-size:11px;color:#d4c5e2;line-height:1.5}
+@media(max-width:800px){.workspace{grid-template-columns:1fr}.panel{order:2}.stage-wrap{padding:6px}}
 </style>
 </head>
 <body>
-<header><h1>MUSEVERSE — NW Chair Assembly Test v1</h1><div class="sub">Prototype terpisah • layer modular • belum terhubung ke Movement v2</div></header>
+<header><h1>MUSEVERSE — NW Chair Assembly Test v2</h1><div class="sub">Seat V2 + Back V2 • prototype terpisah • belum masuk Movement v2</div></header>
 <main>
-<div class="toolbar">
-<button id="debugBtn">Debug bounds: OFF</button>
-<button id="allBtn">Tampilkan semua layer</button>
-<button id="resetBtn">Reset layer</button>
-<button id="zoomIn">Zoom +</button>
-<button id="zoomOut">Zoom −</button>
-</div>
 <div class="workspace">
+<section>
+<div class="controls">
+<button id="debug">Debug bounds: OFF</button><button id="reset">Reset posisi</button><button id="all">Tampilkan semua</button>
+</div>
 <div class="stage-wrap"><div class="stage" id="stage">
 <img class="layer" id="base" src="assets/chair_base_NW.webp" alt="">
-<img class="layer" id="back" src="assets/chair_back_NW.webp" alt="">
-<img class="layer" id="seat" src="assets/chair_seat_NW.webp" alt="">
+<img class="layer" id="back" src="assets/chair_back_NW_v2.webp" alt="">
+<img class="layer" id="seat" src="assets/chair_seat_NW_v2.webp" alt="">
 <img class="layer" id="rearArm" src="assets/armrest_rear_NW.webp" alt="">
 <img class="layer" id="character" src="assets/character_sit_NW.webp" alt="">
 <img class="layer" id="frontArm" src="assets/armrest_front_NW.webp" alt="">
 </div></div>
-<aside class="side">
-<h2>Kontrol layer</h2>
-<div class="row"><label><input type="checkbox" data-layer="base" checked> Chair Base</label><span>01</span></div>
-<div class="row"><label><input type="checkbox" data-layer="back" checked> Chair Back</label><span>02</span></div>
-<div class="row"><label><input type="checkbox" data-layer="seat" checked> Chair Seat</label><span>03</span></div>
-<div class="row"><label><input type="checkbox" data-layer="rearArm" checked> Armrest Rear</label><span>04</span></div>
-<div class="row"><label><input type="checkbox" data-layer="character" checked> Character NW</label><span>05</span></div>
-<div class="row"><label><input type="checkbox" data-layer="frontArm" checked> Armrest Front</label><span>06</span></div>
-<div class="status" id="status">Semua layer aktif. Periksa apakah armrest bertabrakan dengan tangan dan sandaran.</div>
-<p class="note"><b>Catatan uji:</b> posisi ini adalah susunan awal untuk mengecek urutan layer dan proporsi. Jika ada komponen yang menembus karakter, ubah koordinat/ukuran sebelum dianggap final.</p>
+</section>
+<aside class="panel">
+<h2>Kontrol layer & posisi</h2>
+<div id="controls"></div>
+<p class="note"><b>Petunjuk:</b> ubah X/Y untuk menggeser layer dan W/H untuk ukuran. Periksa apakah seat tepat di bawah pinggul, back menopang punggung, dan armrest tidak menutup tangan. Posisi ini masih draft.</p>
 </aside>
 </div>
 </main>
 <script>
-const stage=document.getElementById('stage');
-const layers=[...document.querySelectorAll('.layer')];
-document.querySelectorAll('[data-layer]').forEach(c=>c.addEventListener('change',()=>{
- document.getElementById(c.dataset.layer).style.display=c.checked?'block':'none';
-}));
-document.getElementById('debugBtn').onclick=e=>{
- stage.classList.toggle('debug'); e.target.classList.toggle('active');
- e.target.textContent='Debug bounds: '+(stage.classList.contains('debug')?'ON':'OFF');
+const defaults={
+base:{x:265,y:620,w:190,h:142,z:1},
+back:{x:345,y:330,w:155,h:222,z:2},
+seat:{x:250,y:505,w:225,h:151,z:3},
+rearArm:{x:385,y:450,w:105,h:121,z:4},
+character:{x:190,y:170,w:330,h:516,z:5},
+frontArm:{x:205,y:455,w:105,h:121,z:6}
 };
-document.getElementById('allBtn').onclick=()=>{
- layers.forEach(x=>x.style.display='block');
- document.querySelectorAll('[data-layer]').forEach(x=>x.checked=true);
-};
-document.getElementById('resetBtn').onclick=()=>{
- layers.forEach(x=>{x.style.display='block';x.style.transform='';});
- document.querySelectorAll('[data-layer]').forEach(x=>x.checked=true);
- stage.style.transform='scale(1)';
-};
-let zoom=1;
-document.getElementById('zoomIn').onclick=()=>{zoom=Math.min(1.6,zoom+.1);stage.style.transform=`scale(${zoom})`;stage.style.transformOrigin='top center'};
-document.getElementById('zoomOut').onclick=()=>{zoom=Math.max(.6,zoom-.1);stage.style.transform=`scale(${zoom})`;stage.style.transformOrigin='top center'};
+const labels={base:"Chair Base",back:"Chair Back V2",seat:"Chair Seat V2",rearArm:"Armrest Rear",character:"Character Sit NW",frontArm:"Armrest Front"};
+const stage=document.getElementById('stage'), controls=document.getElementById('controls');
+function apply(id,key,val){const el=document.getElementById(id);const d=defaults[id];const v={...d,[key]:Number(val)};
+el.style.left=(v.x/720*100)+'%';el.style.top=(v.y/820*100)+'%';
+el.style.width=(v.w/720*100)+'%';el.style.height=(v.h/820*100)+'%';el.style.zIndex=v.z;}
+for(const [id,d] of Object.entries(defaults)){
+ const box=document.createElement('div');box.className='item';
+ box.innerHTML=`<div class="item-head"><label><input type="checkbox" checked data-visible="${id}">${labels[id]}</label><span>z${d.z}</span></div>
+ <div class="sliders">
+ ${[['x','X',0,720],['y','Y',0,820],['w','W',30,720],['h','H',30,820]].map(([k,n,min,max])=>`<label>${n}<input type="range" min="${min}" max="${max}" value="${d[k]}" data-id="${id}" data-key="${k}"></label>`).join('')}
+ </div>`;
+ controls.appendChild(box);
+}
+controls.addEventListener('input',e=>{if(e.target.dataset.id)apply(e.target.dataset.id,e.target.dataset.key,e.target.value)});
+controls.addEventListener('change',e=>{if(e.target.dataset.visible)document.getElementById(e.target.dataset.visible).style.display=e.target.checked?'block':'none'});
+document.getElementById('debug').onclick=e=>{stage.classList.toggle('debug');e.target.textContent='Debug bounds: '+(stage.classList.contains('debug')?'ON':'OFF');e.target.classList.toggle('active')};
+document.getElementById('reset').onclick=()=>{for(const [id,d] of Object.entries(defaults)){for(const k of ['x','y','w','h']){const s=controls.querySelector(`[data-id="${id}"][data-key="${k}"]`);s.value=d[k]}apply(id,'x',d.x);apply(id,'y',d.y);apply(id,'w',d.w);apply(id,'h',d.h);document.getElementById(id).style.display='block'}controls.querySelectorAll('[data-visible]').forEach(c=>c.checked=true)};
+document.getElementById('all').onclick=()=>{document.querySelectorAll('.layer').forEach(x=>x.style.display='block');controls.querySelectorAll('[data-visible]').forEach(c=>c.checked=true)};
 </script>
 </body></html>
